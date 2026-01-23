@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIDECANVAS ADS | NAGPUR PREMIUM DOOH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #0d1a0d;
+            --brand-gold: #E3B448;
+        }
+        body {
+            background-color: var(--brand-green); 
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            text-transform: uppercase;
+        }
+        .gold-text { color: var(--brand-gold); }
+        .bg-gold { background-color: var(--brand-gold); }
+        
+        .glass-card {
+            background: rgba(58, 107, 53, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(227, 180, 72, 0.15);
+        }
+        
+        /* Navigation Overlay */
+        #navOverlay {
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+            transform: translateY(-100%);
+        }
+        #navOverlay.active { transform: translateY(0); }
+
+        .stat-card {
+            border-left: 2px solid var(--brand-gold);
+            padding-left: 1.5rem;
+            background: linear-gradient(90deg, rgba(227, 180, 72, 0.05), transparent);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero-bg {
+            background: linear-gradient(to bottom, rgba(13, 26, 13, 0.8), #0d1a0d), 
+                        url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .menu-btn span {
+            display: block;
+            width: 30px;
+            height: 2px;
+            background-color: var(--brand-gold);
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <nav class="fixed w-full z-[100] px-8 py-8 flex justify-between items-center bg-transparent">
+        <div class="text-2xl font-black tracking-tighter gold-text cursor-pointer" onclick="navTo('home')">WIDECANVAS ADS</div>
+        
+        <button onclick="toggleMenu()" class="menu-btn z-[110] outline-none">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- FULL SCREEN MENU OVERLAY -->
+    <div id="navOverlay" class="fixed inset-0 bg-[#0d1a0d] z-[105] flex flex-col justify-center items-center">
+        <div class="flex flex-col space-y-10 text-center">
+            <button onclick="navTo('home')" class="text-5xl font-black hover:gold-text transition">HOME</button>
+            <button onclick="navTo('about')" class="text-5xl font-black hover:gold-text transition">ABOUT US</button>
+            <button onclick="navTo('unicef')" class="text-5xl font-black hover:gold-text transition">UNICEF PLEDGE</button>
+            <button onclick="navTo('contact')" class="text-5xl font-black hover:gold-text transition">CONTACT US</button>
+        </div>
+        <button onclick="toggleMenu()" class="absolute bottom-10 text-[10px] tracking-[0.5em] gold-text opacity-50">CLOSE MENU</button>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-section active">
+        <section class="hero-bg h-screen flex flex-col justify-center items-center text-center px-6">
+            <h1 class="text-5xl md:text-8xl font-black mb-4 leading-tight tracking-tighter">
+                THE WIDE <span class="gold-text">CANVAS</span> <br> OF NAGPUR
+            </h1>
+            <p class="max-w-xl text-[10px] tracking-[0.5em] opacity-70 mb-12">MAXIMIZE YOUR ADVERTISING ROI IN THE HEART OF MAHARASHTRA</p>
+            <button onclick="navTo('contact')" class="bg-gold text-black font-black px-12 py-5 text-xs hover:scale-105 transition tracking-widest">GET A QUOTE</button>
+        </section>
+
+        <!-- ROI STATS -->
+        <section class="py-32 px-8 max-w-7xl mx-auto">
+            <div class="mb-20 text-center md:text-left">
+                <h2 class="text-4xl font-black gold-text mb-2">MAXIMIZE YOUR REACH</h2>
+                <div class="w-20 h-1 bg-gold mb-4 mx-auto md:mx-0"></div>
+                <p class="text-[10px] opacity-40 tracking-[0.3em]">PROVEN PERFORMANCE METRICS</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 mb-32">
+                <div class="stat-card">
+                    <h3 class="text-5xl font-black mb-4">84%</h3>
+                    <p class="text-gold font-bold text-[10px] mb-6 tracking-widest">BRAND RECALL</p>
+                    <p class="text-[12px] leading-loose opacity-60">Digital Out-of-Home triggers significantly higher memory retention than static media. Our high-definition screens ensure your message is not just seen, but remembered by Nagpur's prime commuters.</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="text-5xl font-black mb-4">17%</h3>
+                    <p class="text-gold font-bold text-[10px] mb-6 tracking-widest">CONVERSION GROWTH</p>
+                    <p class="text-[12px] leading-loose opacity-60">Brands advertising on our network report a direct uplift in local store visits and mobile search volume. We turn high-traffic junctions into high-conversion touchpoints for your business.</p>
+                </div>
+            </div>
+
+            <!-- PROVIDE SECTION -->
+            <div class="glass-card p-16 rounded-2xl border-2 border-gold/30">
+                <h2 class="text-3xl font-black mb-16 text-center tracking-tighter">WHAT WE <span class="gold-text">PROVIDE TO OUR CLIENTS</span></h2>
+                <div class="grid md:grid-cols-3 gap-16">
+                    <div class="text-center">
+                        <div class="text-3xl font-black mb-6 opacity-20 italic">01</div>
+                        <h4 class="font-bold mb-4 gold-text text-sm">PRIME LOCATIONS</h4>
+                        <p class="text-[10px] leading-relaxed opacity-60">Strategic placement at Nagpur's most congested traffic signals, ensuring your ad gets undivided attention.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-black mb-6 opacity-20 italic">02</div>
+                        <h4 class="font-bold mb-4 gold-text text-sm">REAL-TIME UPDATES</h4>
+                        <p class="text-[10px] leading-relaxed opacity-60">Dynamic creative control allows you to change your messaging instantly to match current trends or flash sales.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-black mb-6 opacity-20 italic">03</div>
+                        <h4 class="font-bold mb-4 gold-text text-sm">COST EFFICIENCY</h4>
+                        <p class="text-[10px] leading-relaxed opacity-60">Zero printing costs and targeted slot-booking means your marketing budget is utilized with maximum efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-section py-40 px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-6xl font-black gold-text mb-10">THE FIRM</h2>
+            <p class="text-sm leading-loose opacity-70 mb-16">
+                WIDECANVAS ADS IS A PREMIER DOOH PARTNERSHIP FIRM BASED IN NAGPUR. WE SPECIALIZE IN TRANSFORMING THE CITY'S URBAN CORRIDORS INTO DYNAMIC DIGITAL EXPERIENCES THROUGH WORLD-CLASS LED INFRASTRUCTURE.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card p-10">
+                    <h4 class="gold-text font-black mb-4">OUR MISSION</h4>
+                    <p class="text-[11px] opacity-60 leading-relaxed uppercase">To digitize every major commercial junction in Nagpur by 2026, providing world-class infrastructure to local and national brands.</p>
+                </div>
+                <div class="glass-card p-10">
+                    <h4 class="gold-text font-black mb-4">OUR VISION</h4>
+                    <p class="text-[11px] opacity-60 leading-relaxed uppercase">Creating an interactive city-scape where premium brands and urban audiences connect through high-impact visual storytelling.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNICEF PAGE -->
+    <div id="unicef" class="page-section py-40 px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-6xl font-black mb-6">OUR <span class="gold-text">PLEDGE</span></h2>
+            <div class="w-24 h-1 bg-gold mx-auto mb-12"></div>
+            <p class="text-xl font-bold mb-10 tracking-[0.2em]">2% FOR THE FUTURE</p>
+            <p class="text-sm leading-loose opacity-70 mb-16">
+                EVERY CAMPAIGN RUN ON THE WIDECANVAS NETWORK CONTRIBUTES TO THE WELL-BEING OF CHILDREN IN INDIA. WE ARE COMMITTED TO DONATING 2% OF OUR TOTAL QUARTERLY PROFITS TO UNICEF INDIA TO SUPPORT EDUCATION AND HEALTHCARE.
+            </p>
+            <div class="glass-card p-12 border-gold border-2 inline-block">
+                <p class="gold-text font-black text-xs tracking-widest">YOUR ADVERTISING SPEND CREATES REAL WORLD IMPACT.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-section py-40 px-8">
+        <div class="max-w-xl mx-auto glass-card p-12 rounded-2xl">
+            <h2 class="text-4xl font-black mb-10 gold-text text-center">CONNECT</h2>
+            <form id="crmForm" class="space-y-6">
+                <input type="text" id="name" placeholder="CLIENT NAME" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
+                <input type="tel" id="mobile" placeholder="MOBILE" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
+                <input type="email" id="email" placeholder="EMAIL" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
+                <textarea id="req" placeholder="CAMPAIGN REQUIREMENT" class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest"></textarea>
+                <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
+            </form>
+            <div id="successMsg" class="hidden text-center glass-card p-8 rounded-xl border-gold/50 border mt-8">
+                <p class="gold-text font-black text-xs tracking-widest mb-2">REQUEST RECEIVED.</p>
+                <p class="text-[10px] opacity-70 tracking-widest">OUR TEAM WILL REACH OUT TO YOU WITHIN 24-48 HOURS.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-white/5 text-center mt-20">
+        <p class="gold-text font-black text-xs tracking-widest">WIDECANVAS ADS | NAGPUR</p>
+        <p class="text-[9px] opacity-30 tracking-[0.6em] mt-3 uppercase">&copy; 2026 ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navOverlay').classList.toggle('active');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function navTo(pageId) {
+            showPage(pageId);
+            const overlay = document.getElementById('navOverlay');
+            if(overlay.classList.contains('active')) toggleMenu();
+        }
+
+        document.getElementById('crmForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('successMsg');
+            const form = document.getElementById('crmForm');
+            
+            btn.innerText = "SENDING...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                form.classList.add('hidden');
+                msg.classList.remove('hidden');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+
+
