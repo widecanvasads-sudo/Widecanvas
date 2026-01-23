@@ -192,58 +192,70 @@
     <div id="contact" class="page-section py-40 px-8">
         <div class="max-w-xl mx-auto glass-card p-12 rounded-2xl">
             <h2 class="text-4xl font-black mb-10 gold-text text-center">CONNECT</h2>
-            <form id="crmForm" class="space-y-6">
-                <input type="text" id="name" placeholder="CLIENT NAME" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
-                <input type="tel" id="mobile" placeholder="MOBILE" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
-                <input type="email" id="email" placeholder="EMAIL" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
-                <textarea id="req" placeholder="CAMPAIGN REQUIREMENT" class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest"></textarea>
-                <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
-            </form>
-            <div id="successMsg" class="hidden text-center glass-card p-8 rounded-xl border-gold/50 border mt-8">
-                <p class="gold-text font-black text-xs tracking-widest mb-2">REQUEST RECEIVED.</p>
-                <p class="text-[10px] opacity-70 tracking-widest">OUR TEAM WILL REACH OUT TO YOU WITHIN 24-48 HOURS.</p>
-            </div>
-        </div>
+                <!-- CONTACT SECTION START -->
+    <form id="crmForm" action="https://api.sheetmonkey.io/form/amtry6Nvjno4x4xtV1DorR" method="POST" class="space-y-6">
+        <!-- These fields tell the Google Sheet what to do automatically -->
+        <input type="hidden" name="Date" value="" id="formDate">
+        <input type="hidden" name="Status" value="LEAD - TO CALL">
+
+        <input type="text" name="Name" placeholder="CLIENT NAME" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest uppercase">
+        <input type="tel" name="Mobile" placeholder="MOBILE NUMBER" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest">
+        <input type="email" name="Email" placeholder="EMAIL ADDRESS" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest uppercase">
+        <textarea name="Message" placeholder="CAMPAIGN REQUIREMENT" class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest uppercase"></textarea>
+        
+        <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
+    </form>
+
+    <div id="successMsg" class="hidden text-center glass-card p-8 rounded-xl border-gold/50 border mt-8">
+        <p class="gold-text font-black text-xs tracking-widest mb-2">REQUEST LOGGED TO CRM.</p>
+        <p class="text-[10px] opacity-70 tracking-widest">CHECK YOUR GOOGLE SHEET FOR LEAD DETAILS.</p>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="py-16 border-t border-white/5 text-center mt-20">
-        <p class="gold-text font-black text-xs tracking-widest">WIDECANVAS ADS | NAGPUR</p>
-        <p class="text-[9px] opacity-30 tracking-[0.6em] mt-3 uppercase">&copy; 2026 ALL RIGHTS RESERVED.</p>
-    </footer>
-
     <script>
-        function toggleMenu() {
-            document.getElementById('navOverlay').classList.toggle('active');
-        }
-
+        // MENU LOGIC
+        function toggleMenu() { document.getElementById('navOverlay').classList.toggle('active'); }
         function showPage(pageId) {
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0,0);
         }
-
         function navTo(pageId) {
             showPage(pageId);
             const overlay = document.getElementById('navOverlay');
             if(overlay.classList.contains('active')) toggleMenu();
         }
 
-        document.getElementById('crmForm').addEventListener('submit', function(e) {
+        // GOOGLE SHEETS LOGIC
+        const form = document.getElementById('crmForm');
+        const btn = document.getElementById('submitBtn');
+        const msg = document.getElementById('successMsg');
+        
+        // This puts the date in the hidden field automatically
+        document.getElementById('formDate').value = new Date().toLocaleString();
+
+        form.onsubmit = async (e) => {
             e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            const msg = document.getElementById('successMsg');
-            const form = document.getElementById('crmForm');
-            
-            btn.innerText = "SENDING...";
+            btn.innerText = "LOGGING LEAD...";
             btn.disabled = true;
 
-            setTimeout(() => {
-                form.classList.add('hidden');
-                msg.classList.remove('hidden');
-            }, 1000);
-        });
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                });
+
+                if (response.ok) {
+                    form.classList.add('hidden');
+                    msg.classList.remove('hidden');
+                } else { throw new Error(); }
+            } catch (err) {
+                btn.innerText = "RETRY SUBMISSION";
+                btn.disabled = false;
+            }
+        };
     </script>
+
+
 </body>
 </html>
 
