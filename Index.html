@@ -183,33 +183,23 @@
                 </div>
             </div>
 
-            <!-- FEATURES SECTION -->
             <div class="grid md:grid-cols-3 gap-8 mb-20">
                 <div class="glass-card p-10 flex flex-col items-start">
                     <div class="feature-icon">01</div>
                     <h4 class="gold-text font-black mb-4 text-sm tracking-widest">PRIME REACH</h4>
                     <p class="text-[10px] opacity-60 leading-relaxed uppercase mb-6">Strategic dominance across Nagpur's highest traffic nodes, ensuring consistent daily exposure to high-intent audiences.</p>
-                    <div class="mt-auto pt-6 border-t border-white/5 w-full">
-                        <span class="text-[8px] tracking-[0.2em] opacity-40">ELITE LOCATIONS</span>
-                    </div>
                 </div>
 
                 <div class="glass-card p-10 flex flex-col items-start">
                     <div class="feature-icon">02</div>
                     <h4 class="gold-text font-black mb-4 text-sm tracking-widest">DYNAMIC ADS</h4>
                     <p class="text-[10px] opacity-60 leading-relaxed uppercase mb-6">Agile programmatic scheduling that adapts your message to the time of day, current events, or specific audience behavior.</p>
-                    <div class="mt-auto pt-6 border-t border-white/5 w-full">
-                        <span class="text-[8px] tracking-[0.2em] opacity-40">INSTANT DEPLOYMENT</span>
-                    </div>
                 </div>
 
                 <div class="glass-card p-10 flex flex-col items-start">
                     <div class="feature-icon">03</div>
                     <h4 class="gold-text font-black mb-4 text-sm tracking-widest">LUXURY IMPACT</h4>
-                    <p class="text-[10px] opacity-60 leading-relaxed uppercase mb-6">Cinematic-grade display quality that captures the true essence of your brand with vibrant color depth and high-definition clarity.</p>
-                    <div class="mt-auto pt-6 border-t border-white/5 w-full">
-                        <span class="text-[8px] tracking-[0.2em] opacity-40">PREMIUM FINISH</span>
-                    </div>
+                    <p class="text-[10px] opacity-60 leading-relaxed uppercase mb-6">Cinematic-grade display quality that captures the true essence of your brand with vibrant color depth.</p>
                 </div>
             </div>
         </section>
@@ -220,7 +210,7 @@
         </footer>
     </div>
 
-    <!-- THE FIRM (Original Text Restored) -->
+    <!-- THE FIRM -->
     <div id="about" class="page-section">
         <div class="py-40 px-8 max-w-6xl mx-auto flex-grow">
             <h2 class="text-6xl font-black gold-text mb-16 tracking-tighter">THE FIRM</h2>
@@ -243,7 +233,7 @@
         </footer>
     </div>
 
-    <!-- UNICEF (Original Text Restored) -->
+    <!-- UNICEF -->
     <div id="unicef" class="page-section">
         <div class="py-40 px-8 max-w-4xl mx-auto text-center flex-grow">
             <h2 class="text-6xl font-black mb-6 gold-text">OUR PLEDGE</h2>
@@ -265,17 +255,28 @@
         </footer>
     </div>
 
-    <!-- CONTACT -->
+    <!-- CONTACT (Full OG Form with Email) -->
     <div id="contact" class="page-section">
         <div class="py-40 px-8 max-w-xl mx-auto w-full flex-grow">
             <div class="glass-card p-12 rounded-2xl">
                 <h2 class="text-4xl font-black mb-10 gold-text text-center uppercase tracking-tighter">CONNECT</h2>
-                <form id="crmForm" class="space-y-6">
-                    <input type="text" id="clientName" placeholder="CLIENT NAME" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
-                    <input type="tel" id="mobile" placeholder="MOBILE" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
-                    <textarea id="requirement" placeholder="CAMPAIGN REQUIREMENT" class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
+                
+                <form id="crmForm" action="PASTE_YOUR_SHEETMONKEY_URL_HERE" method="POST" class="space-y-6">
+                    <!-- Client Name -->
+                    <input type="text" name="Name" placeholder="CLIENT NAME" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
+                    
+                    <!-- Mobile Number -->
+                    <input type="tel" name="Mobile" placeholder="MOBILE NUMBER" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
+                    
+                    <!-- Email Address -->
+                    <input type="email" name="Email" placeholder="EMAIL ADDRESS" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
+                    
+                    <!-- Campaign Requirements -->
+                    <textarea name="Requirement" placeholder="CAMPAIGN REQUIREMENTS" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
+                    
                     <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
                 </form>
+
                 <div id="successMsg" class="hidden text-center glass-card p-8 rounded-xl border-gold/50 border mt-8">
                     <p class="gold-text font-black text-xs tracking-widest mb-2 uppercase">REQUEST RECEIVED.</p>
                 </div>
@@ -310,16 +311,12 @@
             window.scrollTo(0, 0);
         }
 
+        // Basic button feedback
         document.getElementById('crmForm').addEventListener('submit', function(e) {
-            e.preventDefault();
             const btn = document.getElementById('submitBtn');
-            const msg = document.getElementById('successMsg');
             btn.innerText = "SENDING...";
-            btn.disabled = true;
-            setTimeout(() => {
-                document.getElementById('crmForm').classList.add('hidden');
-                msg.classList.remove('hidden');
-            }, 1000);
+            btn.style.opacity = "0.7";
+            btn.style.pointerEvents = "none";
         });
     </script>
 </body>
