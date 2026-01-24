@@ -259,22 +259,26 @@
         </footer>
     </div>
 
-    <!-- CONTACT (Integrated with Ajax & Thank You) -->
+    <!-- CONTACT (Integrated with Ajax & Timestamp) -->
     <div id="contact" class="page-section">
         <div class="py-40 px-8 max-w-xl mx-auto w-full flex-grow">
             <div class="glass-card p-12 rounded-2xl">
                 <h2 class="text-4xl font-black mb-10 gold-text text-center uppercase tracking-tighter" id="contactHeader">CONNECT</h2>
                 
                 <form id="crmForm" class="space-y-6">
+                    <!-- Hidden field for Timestamp -->
+                    <input type="hidden" name="Timestamp" id="formTimestamp">
+                    
                     <input type="text" name="Name" placeholder="CLIENT NAME" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
                     <input type="tel" name="Mobile" placeholder="MOBILE NUMBER" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
                     <input type="email" name="Email" placeholder="EMAIL ADDRESS" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
-                    <textarea name="Requirement" placeholder="CAMPAIGN REQUIREMENTS" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
+                    
+                    <!-- Changed from Requirement to Message -->
+                    <textarea name="Message" placeholder="YOUR MESSAGE" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
                     
                     <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
                 </form>
 
-                <!-- Custom In-Domain Thank You Message -->
                 <div id="successMsg" class="hidden text-center py-6">
                     <div class="w-16 h-16 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-8">
                         <span class="gold-text text-2xl">✓</span>
@@ -314,25 +318,27 @@
             window.scrollTo(0, 0);
         }
 
-        // Logic to force all inputs to Uppercase
         document.querySelectorAll('.uppercase-input').forEach(input => {
             input.addEventListener('input', function() {
                 this.value = this.value.toUpperCase();
             });
         });
 
-        // AJAX SUBMISSION LOGIC (Prevents redirection to Sheetmonkey)
         const SHEETMONKEY_ENDPOINT = "https://api.sheetmonkey.io/form/amtry6Nvjno4x4xtV1DorR";
 
         document.getElementById('crmForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Stop the browser from leaving the page
+            e.preventDefault();
             
             const form = this;
             const btn = document.getElementById('submitBtn');
             const successDiv = document.getElementById('successMsg');
             const header = document.getElementById('contactHeader');
+            const timestampField = document.getElementById('formTimestamp');
 
-            // Visual feedback
+            // Set current time for Google Sheets
+            const now = new Date();
+            timestampField.value = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
             btn.innerText = "PROCESSING...";
             btn.disabled = true;
 
@@ -343,7 +349,6 @@
                 body: formData,
             })
             .then(() => {
-                // Hide form and show thank you message instantly
                 form.classList.add('hidden');
                 header.classList.add('hidden');
                 successDiv.classList.remove('hidden');
@@ -355,7 +360,6 @@
             });
         });
 
-        // Function to allow users to go back to form if needed
         function resetForm() {
             const form = document.getElementById('crmForm');
             const successDiv = document.getElementById('successMsg');
