@@ -118,7 +118,6 @@
             font-weight: 900;
         }
 
-        /* Forces visible text to be uppercase in form inputs */
         input, textarea {
             text-transform: uppercase;
         }
@@ -260,30 +259,29 @@
         </footer>
     </div>
 
-    <!-- CONTACT (Auto-Uppercase Fields) -->
+    <!-- CONTACT (Integrated with Ajax & Thank You) -->
     <div id="contact" class="page-section">
         <div class="py-40 px-8 max-w-xl mx-auto w-full flex-grow">
             <div class="glass-card p-12 rounded-2xl">
-                <h2 class="text-4xl font-black mb-10 gold-text text-center uppercase tracking-tighter">CONNECT</h2>
+                <h2 class="text-4xl font-black mb-10 gold-text text-center uppercase tracking-tighter" id="contactHeader">CONNECT</h2>
                 
-                <form id="crmForm" action="https://api.sheetmonkey.io/form/amtry6Nvjno4x4xtV1DorR" method="POST" class="space-y-6">
-                    <!-- Client Name -->
+                <form id="crmForm" class="space-y-6">
                     <input type="text" name="Name" placeholder="CLIENT NAME" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
-                    
-                    <!-- Mobile Number -->
                     <input type="tel" name="Mobile" placeholder="MOBILE NUMBER" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
-                    
-                    <!-- Email Address -->
                     <input type="email" name="Email" placeholder="EMAIL ADDRESS" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
-                    
-                    <!-- Campaign Requirements -->
                     <textarea name="Requirement" placeholder="CAMPAIGN REQUIREMENTS" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
                     
                     <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
                 </form>
 
-                <div id="successMsg" class="hidden text-center glass-card p-8 rounded-xl border-gold/50 border mt-8">
-                    <p class="gold-text font-black text-xs tracking-widest mb-2 uppercase">REQUEST RECEIVED.</p>
+                <!-- Custom In-Domain Thank You Message -->
+                <div id="successMsg" class="hidden text-center py-6">
+                    <div class="w-16 h-16 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-8">
+                        <span class="gold-text text-2xl">✓</span>
+                    </div>
+                    <h3 class="text-xl font-black gold-text mb-4 tracking-tighter">THANK YOU FOR REACHING OUT</h3>
+                    <p class="text-[10px] opacity-60 leading-loose tracking-[0.2em] uppercase">OUR TEAM WILL CONNECT TO YOU SOON.</p>
+                    <button onclick="resetForm()" class="mt-8 text-[8px] gold-text tracking-[0.5em] opacity-40 hover:opacity-100 transition">SEND ANOTHER REQUEST</button>
                 </div>
             </div>
         </div>
@@ -316,20 +314,61 @@
             window.scrollTo(0, 0);
         }
 
-        // Logic to force all inputs to Uppercase as the user types
+        // Logic to force all inputs to Uppercase
         document.querySelectorAll('.uppercase-input').forEach(input => {
             input.addEventListener('input', function() {
                 this.value = this.value.toUpperCase();
             });
         });
 
-        // Basic button feedback
+        // AJAX SUBMISSION LOGIC (Prevents redirection to Sheetmonkey)
+        const SHEETMONKEY_ENDPOINT = "https://api.sheetmonkey.io/form/amtry6Nvjno4x4xtV1DorR";
+
         document.getElementById('crmForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop the browser from leaving the page
+            
+            const form = this;
             const btn = document.getElementById('submitBtn');
-            btn.innerText = "SENDING...";
-            btn.style.opacity = "0.7";
-            btn.style.pointerEvents = "none";
+            const successDiv = document.getElementById('successMsg');
+            const header = document.getElementById('contactHeader');
+
+            // Visual feedback
+            btn.innerText = "PROCESSING...";
+            btn.disabled = true;
+
+            const formData = new FormData(form);
+
+            fetch(SHEETMONKEY_ENDPOINT, {
+                method: 'POST',
+                body: formData,
+            })
+            .then(() => {
+                // Hide form and show thank you message instantly
+                form.classList.add('hidden');
+                header.classList.add('hidden');
+                successDiv.classList.remove('hidden');
+            })
+            .catch(error => {
+                console.error('Submission Error:', error);
+                btn.innerText = "RETRY SUBMISSION";
+                btn.disabled = false;
+            });
         });
+
+        // Function to allow users to go back to form if needed
+        function resetForm() {
+            const form = document.getElementById('crmForm');
+            const successDiv = document.getElementById('successMsg');
+            const header = document.getElementById('contactHeader');
+            const btn = document.getElementById('submitBtn');
+
+            form.reset();
+            form.classList.remove('hidden');
+            header.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            btn.innerText = "SUBMIT REQUEST";
+            btn.disabled = false;
+        }
     </script>
 </body>
 </html>
