@@ -117,6 +117,11 @@
             color: var(--brand-gold);
             font-weight: 900;
         }
+
+        /* Forces visible text to be uppercase in form inputs */
+        input, textarea {
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
@@ -255,24 +260,24 @@
         </footer>
     </div>
 
-    <!-- CONTACT (Full OG Form with Email) -->
+    <!-- CONTACT (Auto-Uppercase Fields) -->
     <div id="contact" class="page-section">
         <div class="py-40 px-8 max-w-xl mx-auto w-full flex-grow">
             <div class="glass-card p-12 rounded-2xl">
                 <h2 class="text-4xl font-black mb-10 gold-text text-center uppercase tracking-tighter">CONNECT</h2>
                 
-                <form id="crmForm" action="https://api.sheetmonkey.io/form/amtry6Nvjno4x4xtV1DorR" method="POST" class="space-y-6">
+                <form id="crmForm" action="PASTE_YOUR_SHEETMONKEY_URL_HERE" method="POST" class="space-y-6">
                     <!-- Client Name -->
-                    <input type="text" name="Name" placeholder="CLIENT NAME" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
+                    <input type="text" name="Name" placeholder="CLIENT NAME" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
                     
                     <!-- Mobile Number -->
-                    <input type="tel" name="Mobile" placeholder="MOBILE NUMBER" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
+                    <input type="tel" name="Mobile" placeholder="MOBILE NUMBER" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
                     
                     <!-- Email Address -->
-                    <input type="email" name="Email" placeholder="EMAIL ADDRESS" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
+                    <input type="email" name="Email" placeholder="EMAIL ADDRESS" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold tracking-widest text-white">
                     
                     <!-- Campaign Requirements -->
-                    <textarea name="Requirement" placeholder="CAMPAIGN REQUIREMENTS" required class="w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
+                    <textarea name="Requirement" placeholder="CAMPAIGN REQUIREMENTS" required class="uppercase-input w-full bg-black/40 border border-white/10 p-5 text-[10px] outline-none focus:border-gold h-32 tracking-widest text-white"></textarea>
                     
                     <button type="submit" id="submitBtn" class="w-full bg-gold text-black font-black py-5 text-[10px] tracking-[0.3em] hover:brightness-110 transition">SUBMIT REQUEST</button>
                 </form>
@@ -310,6 +315,13 @@
             if(overlay.classList.contains('active')) toggleMenu();
             window.scrollTo(0, 0);
         }
+
+        // Logic to force all inputs to Uppercase as the user types
+        document.querySelectorAll('.uppercase-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+        });
 
         // Basic button feedback
         document.getElementById('crmForm').addEventListener('submit', function(e) {
