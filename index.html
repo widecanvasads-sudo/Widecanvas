@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="royal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Widecanvas Ads | Nagpur Premium DOOH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06261b;--panel:#0c3a2a;--line:#1f5c45;--text:#f6efd9;--muted:#b9c7b6;--accent:#d4af37;--on-accent:#06261b;--led:#f1c84b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="mono"]{--bg:#ffffff;--panel:#f2f2f2;--line:#d8d8d8;--text:#0a0a0a;--muted:#555555;--accent:#0a0a0a;--on-accent:#ffffff;--led:#ffffff;color-scheme:light}
+:root[data-theme="lagoon"]{--bg:#04202b;--panel:#0a3345;--line:#17566f;--text:#e8f7fb;--muted:#9fc3cf;--accent:#2ec4d6;--on-accent:#04202b;--led:#5eead4}
+:root[data-theme="ember"]{--bg:#2a1206;--panel:#3d1c0b;--line:#6a3315;--text:#fff1e2;--muted:#d1b09a;--accent:#ff8a1f;--on-accent:#2a1206;--led:#ffb347}
+:root[data-theme="orchid"]{--bg:#2a0a26;--panel:#3f1239;--line:#6e2764;--text:#ffeefb;--muted:#d3a9cb;--accent:#ff4fb3;--on-accent:#2a0a26;--led:#ff7ad0}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.brand{font-weight:800;letter-spacing:-.01em;text-decoration:none;font-size:1.15rem}
+.sw{display:flex;gap:6px;align-items:center}
+.sw button{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--line);background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);cursor:pointer}
+.sw button[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:2px}
+.sw .auto{background:conic-gradient(#d4af37,#2ec4d6,#ff4fb3,#ff8a1f,#d4af37)}
+@media (max-width:760px){.brand{font-size:1rem}.sw{gap:5px}}
+@media (prefers-reduced-motion:no-preference){body,header,.tabs,.panel,.tile,input,textarea,.btn,.stat b,.bar b,.bar i,.big{transition:background-color .8s,color .8s,border-color .8s}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:grid;place-items:center;min-height:62px;text-decoration:none;font-weight:600;font-size:.85rem;color:var(--muted)}
+.tabs a[aria-current]{color:var(--text);box-shadow:inset 0 3px var(--accent)}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.02;margin:0}
+h1{font-size:clamp(2.6rem,9vw,5.6rem)}
+h2{font-size:clamp(2rem,6vw,3.4rem)}
+h3{font-size:1.3rem;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font:600 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:.9rem 1.6rem;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.led{background:var(--led);color:#000}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.page{display:none;padding-top:1.25rem}
+.page.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hero{position:relative;height:clamp(500px,78vh,640px);border-radius:10px;overflow:hidden;--ht:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.1) 65%)}
+.heroTxt{position:absolute;left:0;right:0;bottom:0;padding:1.5rem;color:var(--ht)}
+.heroTxt p{margin-top:1rem;max-width:36ch;font-size:1.1rem;opacity:.92}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.tile{display:block;padding:1.4rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none}
+.tile h3{color:var(--accent)}
+.tile p{color:var(--muted);margin-top:.5rem}
+.tile:hover{border-color:var(--accent)}
+.sec{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.intro{color:var(--muted);max-width:50ch;margin-top:1.1rem;font-size:1.15rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2rem;border:1px solid var(--line);border-radius:10px}
+.stat{padding:clamp(1.2rem,3vw,2rem);border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--accent)}
+.stat span{display:block;margin-top:.6rem;color:var(--muted);font-size:.95rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.g{padding:1.3rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.g b{display:block;font-size:clamp(1.9rem,8vw,3.2rem);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
+.g b small{font-size:.45em;font-weight:600;letter-spacing:0;color:var(--muted)}
+.g span{display:block;margin-top:.7rem;color:var(--muted);font-size:.92rem;line-height:1.35}
+.chart{display:flex;align-items:stretch;gap:clamp(.6rem,3vw,1.5rem);height:280px;margin-top:1.2rem;padding:1.2rem 1rem 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.chart i{display:block;width:100%;height:calc((100% - 4rem)*var(--p));background:var(--accent);border-radius:6px 6px 0 0;transform-origin:bottom;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+.chart b{font-weight:800;font-size:1rem;padding-bottom:.3rem}
+.chart span{color:var(--muted);font-size:.85rem;padding:.5rem 0}
+@keyframes rise{from{transform:scaleY(0)}}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:320px;margin-top:1.5rem}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.step{padding:1.4rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.step b{display:block;color:var(--accent);font-size:2rem;font-weight:800;letter-spacing:-.04em}
+.step p{color:var(--muted);margin-top:.5rem}
+.col{border-top:2px solid var(--accent);padding-top:1.1rem}
+.col p{color:var(--muted);margin-top:.7rem}
+.bar{display:grid;grid-template-columns:minmax(150px,230px) 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line)}
+.bar span{font-weight:600}
+.bar b{font-size:1.25rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.bar i{display:block;height:16px;border-radius:99px;background:var(--panel);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--accent);border-radius:99px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.note{color:var(--muted);font-size:.95rem;margin-top:1rem}
+.day{position:relative;height:54px;margin-top:1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.day i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:6px}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:.5rem}
+.legend{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem;font-weight:600}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent);margin-right:.5rem}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(1.3rem,3vw,2rem)}
+.panel p{color:var(--muted);margin-top:.7rem}
+.big{font-size:clamp(5rem,20vw,11rem);font-weight:800;letter-spacing:-.06em;line-height:.85;color:var(--accent)}
+form{display:grid;gap:1.1rem;margin-top:2rem;max-width:560px}
+label{display:grid;gap:.4rem;font-size:.95rem;color:var(--muted)}
+input,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;width:100%}
+textarea{min-height:120px;resize:vertical}
+.thanks{display:none;max-width:560px;margin-top:2rem}
+.thanks .tick{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:1.5rem;font-weight:800;margin-bottom:1rem}
+.thanks p{color:var(--muted);margin:.5rem 0 1.4rem}
+.sent form{display:none}
+.sent .thanks{display:block}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+.src{max-width:80ch;line-height:1.5;margin-top:2rem;color:var(--muted);font-size:.9rem}
+@media (min-width:761px){
+  body{padding-bottom:0}
+  header .wrap{display:grid;grid-template-columns:auto 1fr auto}
+  .tabs{position:static;display:flex;justify-content:center;gap:.5rem;background:none;border:0}
+  .tabs a{min-height:60px;padding:0 1.1rem;font-size:.95rem}
+  .tabs a[aria-current]{box-shadow:inset 0 -3px var(--accent)}
+}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:center;height:auto;overflow:visible;--ht:var(--text)}
+  .hero img{position:static;order:2;height:480px;border-radius:10px}
+  .scrim{display:none}
+  .heroTxt{position:static;padding:0}
+  .btn.ghost{color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
+}
+@media (max-width:760px){
+  .glance{grid-template-columns:1fr 1fr;gap:.75rem}
+  .g{padding:1rem}
+  .stats,.cols,.split,.tiles,.steps{grid-template-columns:1fr}
+  .stat{border-left:0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0}
+  .bar{grid-template-columns:1fr auto;gap:.5rem 1rem}
+  .bar i{grid-row:2;grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i::after,.chart i,.page.on{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">Widecanvas Ads</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#data">Data</a>
+      <a href="#firm">Firm</a>
+      <a href="#unicef">UNICEF</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="sw" role="group" aria-label="Colour theme">
+      <button type="button" data-t="royal" style="--a:#d4af37;--b:#06261b" aria-label="Royal green and gold" title="Royal green and gold"></button>
+      <button type="button" data-t="mono" style="--a:#0a0a0a;--b:#ffffff" aria-label="White and black" title="White and black"></button>
+      <button type="button" data-t="lagoon" style="--a:#2ec4d6;--b:#04202b" aria-label="Lagoon teal" title="Lagoon teal"></button>
+      <button type="button" data-t="ember" style="--a:#ff8a1f;--b:#2a1206" aria-label="Ember orange" title="Ember orange"></button>
+      <button type="button" data-t="orchid" style="--a:#ff4fb3;--b:#2a0a26" aria-label="Orchid pink" title="Orchid pink"></button>
+      <button type="button" class="auto" data-t="auto" aria-label="Chameleon mode: shift colours automatically" title="Chameleon mode: shift colours automatically"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="page" id="p-home">
+  <div class="hero">
+    <img src="chameleon.jpg" alt="A green chameleon changing colour among bright leaves">
+    <div class="scrim"></div>
+    <div class="heroTxt">
+      <h1>The wide canvas of Nagpur</h1>
+      <p>Nagpur’s premier digital out-of-home network. Like a chameleon, your message changes with the moment.</p>
+      <div class="ctas"><a class="btn led" href="#contact">Get a quote</a><a class="btn ghost" href="#data">See Nagpur data</a></div>
+    </div>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#data"><h3>Nagpur data</h3><p>Footfall and road visibility across the city.</p></a>
+    <a class="tile" href="#firm"><h3>The firm</h3><p>Who we are and how we work.</p></a>
+    <a class="tile" href="#unicef"><h3>2% for UNICEF</h3><p>Our pledge to children in India.</p></a>
+    <a class="tile" href="#contact"><h3>Contact us</h3><p>Tell us what to advertise and get a quote.</p></a>
+  </div>
+  <div class="sec">
+    <h2>Nagpur at a glance</h2>
+    <p class="intro">Real, public numbers for the city your campaign will run in.</p>
+    <div class="glance">
+      <div class="g"><b data-to="1.2" data-dec="1" data-unit=" lakh">1.2<small> lakh</small></b><span>Nagpur Metro riders on a busy day</span></div>
+      <div class="g"><b data-to="68000" data-post="+">68,000+</b><span>Railway station passengers a day</span></div>
+      <div class="g"><b data-to="30" data-unit=" lakh">30<small> lakh</small></b><span>Airport passengers in FY 2025–26</span></div>
+      <div class="g"><b data-to="31.26" data-dec="2" data-unit=" lakh">31.26<small> lakh</small></b><span>Registered vehicles in 2026</span></div>
+      <div class="g"><b data-to="3.3" data-dec="1" data-unit=" crore">3.3<small> crore</small></b><span>Metro journeys in 2025</span></div>
+      <div class="g"><b data-to="24.06" data-dec="2" data-unit=" lakh">24.06<small> lakh</small></b><span>City residents, Census 2011</span></div>
+      <div class="g"><b data-to="52.8" data-dec="1" data-unit=" lakh">52.8<small> lakh</small></b><span>District population, projected for 2026</span></div>
+      <div class="g"><b data-to="17.66" data-dec="2" data-unit=" lakh">17.66<small> lakh</small></b><span>Two-wheelers on the road</span></div>
+    </div>
+    <p class="note">Sources: The Hitavada, Indian Railways/RLDA via Deccan Herald, AAI, Census of India 2011, Economic Survey 2025–26. City-wide public figures, not measurements of Widecanvas screens. <a href="#data" style="text-decoration:underline">See all data</a></p>
+    <h2 style="margin-top:3.5rem">Why Widecanvas</h2>
+    <div class="cols" style="margin-top:1.5rem">
+      <div class="col"><h3>Prime reach</h3><p>Strategic dominance across Nagpur’s highest traffic nodes, ensuring consistent daily exposure to high-intent audiences.</p></div>
+      <div class="col"><h3>Dynamic ads</h3><p>Agile programmatic scheduling that adapts your message to the time of day, current events, or specific audience behavior.</p></div>
+      <div class="col"><h3>Luxury impact</h3><p>Cinematic-grade display quality that captures the true essence of your brand with vibrant color depth.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="p-data">
+  <div class="sec" style="padding-top:1rem">
+    <h1>Nagpur data</h1>
+    <p class="intro">We provide the data-driven infrastructure necessary to capture attention in Nagpur’s most competitive urban corridors.</p>
+    <h2 style="margin-top:3rem">Nagpur keeps growing</h2>
+    <p class="note" style="margin-top:.6rem">City population by census, in lakh.</p>
+    <div class="chart" role="img" aria-label="Nagpur city population by census year, rising from 8.66 lakh in 1971 to 24.06 lakh in 2011">
+      <div><b>8.66</b><i style="--p:.36"></i><span>1971</span></div>
+      <div><b>12.19</b><i style="--p:.51"></i><span>1981</span></div>
+      <div><b>16.25</b><i style="--p:.68"></i><span>1991</span></div>
+      <div><b>20.52</b><i style="--p:.85"></i><span>2001</span></div>
+      <div><b>24.06</b><i style="--p:1"></i><span>2011</span></div>
+    </div>
+    <p class="note">Nagpur’s population has grown almost 2.8 times since 1971.</p>
+    <h2 style="margin-top:3rem">Footfall</h2>
+    <div style="margin-top:1.2rem">
+      <div class="bar"><span>Nagpur Metro</span><i style="--w:100%"></i><b>1.2 lakh a day</b></div>
+      <div class="bar"><span>Nagpur Railway Station</span><i style="--w:57%"></i><b>68,000+ a day</b></div>
+      <div class="bar"><span>Airport (annual total ÷ 365)</span><i style="--w:7%"></i><b>about 8,200 a day</b></div>
+    </div>
+    <p class="note">The metro carried about 3.3 crore journeys in 2025 (to 11 December) and daily ridership swings between about 70,000 and 1.2 lakh.</p>
+    <h2 style="margin-top:3rem">Visibility on the road</h2>
+    <div class="stats">
+      <div class="stat"><b>31.26 lakh</b><span>Registered vehicles in 2026, up from about 24.9 lakh in 2022</span></div>
+      <div class="stat"><b>17.66 lakh</b><span>Two-wheelers, the biggest share of Nagpur traffic</span></div>
+      <div class="stat"><b>6.3 lakh</b><span>Vehicles added in just four years</span></div>
+    </div>
+    <p class="intro" style="margin-top:2rem">Traffic police flag two windows as the slowest of the day. When roads slow down, your message gets more seconds on screen.</p>
+    <div class="day" role="img" aria-label="Peak traffic windows between 6 am and 10 pm"><i style="left:23.4%;width:7.8%"></i><i style="left:76.6%;width:7.8%"></i></div>
+    <div class="ticks"><span>6 am</span><span>12 pm</span><span>6 pm</span><span>10 pm</span></div>
+    <div class="legend"><span>9:45 am to 11:00 am</span><span>6:15 pm to 7:30 pm</span></div>
+    <h2 style="margin-top:3rem">Our benchmarks</h2>
+    <div class="stats">
+      <div class="stat"><b>100%</b><span>Non-skippable visibility</span></div>
+      <div class="stat"><b>400%</b><span>Engagement lift vs static</span></div>
+      <div class="stat"><b>82%</b><span>Total brand recall rate</span></div>
+    </div>
+    <p class="note">Widecanvas company benchmarks.</p>
+    <p class="src">Sources: Nagpur Metro ridership and vehicle registrations (The Hitavada, Dec 2025 to Mar 2026); railway station footfall (Indian Railways/RLDA via Deccan Herald, 2025); airport passengers FY 2025–26 (AAI); peak traffic hours (The Hitavada, Jun 2024); city population by census (Census of India). These are city-wide public figures, not measurements of Widecanvas screens.</p>
+  </div>
+</div>
+
+<div class="page" id="p-firm">
+  <div class="sec" style="padding-top:1rem">
+    <div class="split">
+      <div>
+        <h1>The firm</h1>
+        <p class="intro">Widecanvas Ads is a powerful partnership of visionaries committed to the growth of Nagpur’s advertising landscape.</p>
+      </div>
+      <div class="panel">
+        <h3>Team synergy</h3>
+        <p>Our collective expertise ensures that every campaign is executed with precision, from creative planning to real-time digital deployment.</p>
+      </div>
+    </div>
+    <a class="tile" href="#unicef" style="margin-top:2.5rem"><h3>2% for the future</h3><p>We donate 2% of our quarterly profits to UNICEF India. Read the pledge.</p></a>
+  </div>
+</div>
+
+<div class="page" id="p-unicef">
+  <div class="sec" style="padding-top:1rem">
+    <div class="split">
+      <div>
+        <div class="big" aria-hidden="true">2%</div>
+        <h1 style="margin-top:1.2rem">2% for the future</h1>
+        <p class="intro">We are committed to donating 2% of our total quarterly profits to UNICEF India.</p>
+        <a class="btn" href="#contact" style="margin-top:1.6rem">Start a campaign</a>
+      </div>
+      <div class="panel">
+        <h3>Out of every ₹100 of quarterly profit, ₹2 goes to UNICEF India</h3>
+        <div class="dots" id="dots" role="img" aria-label="Grid of 100 dots with 2 highlighted"></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Run a campaign</h3><p>Your ad goes live on the Widecanvas network.</p></div>
+      <div class="step"><b>2</b><h3>We total the quarter</h3><p>At the end of each quarter we add up our profits.</p></div>
+      <div class="step"><b>3</b><h3>2% goes to UNICEF India</h3><p>Every campaign contributes to the well-being of children in India.</p></div>
+    </div>
+    <p style="margin-top:2.5rem;font-weight:600;font-size:1.2rem">Your advertising spend creates real-world impact.</p>
+  </div>
+</div>
+
+<div class="page" id="p-contact">
+  <div class="sec" style="padding-top:1rem" id="connect">
+    <h1>Connect</h1>
+    <p class="intro">Tell us what you want to advertise and we will get back to you with a quote.</p>
+    <form id="form" action="https://api.sheetmonkey.io/form/amtry6Nvjno4x4xtV1DorR" method="post" target="sm_frame">
+      <label>Name<input name="Name" autocomplete="name" required></label>
+      <label>Mobile<input name="Mobile" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Email<input name="Email" type="email" autocomplete="email" required></label>
+      <label>What would you like to advertise?<textarea name="Message"></textarea></label>
+      <p id="err" role="alert" hidden style="color:var(--accent);font-weight:600"></p>
+      <div><button class="btn" type="submit">Submit request</button></div>
+    </form>
+    <iframe name="sm_frame" id="sm_frame" title="Form submission" hidden style="display:none"></iframe>
+    <div class="thanks" role="status">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h3>Thank you for reaching out</h3>
+      <p>Our team will connect to you soon.</p>
+      <button class="btn" type="button" id="again">Send another request</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">© 2026 Widecanvas Ads | Nagpur. All rights reserved.</div></footer>
+
+<script>
+(function(){
+  var ok={home:1,data:1,firm:1,unicef:1,contact:1},tabs=document.querySelectorAll('.tabs a');
+  function route(){
+    var h=(location.hash||'#home').slice(1);if(!ok[h])h='home';
+    document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+h)});
+    tabs.forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    window.scrollTo(0,0);
+    if(h==='home')runC();
+  }
+  function runC(){
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.g b').forEach(function(el){
+      var to=+el.dataset.to,dec=+(el.dataset.dec||0),unit=el.dataset.unit||'',post=el.dataset.post||'';
+      function put(v){el.innerHTML=v.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post+(unit?'<small>'+unit+'</small>':'')}
+      if(reduce){put(to);return}
+      var t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);put(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+  }
+  addEventListener('hashchange',route);route();
+  var root=document.documentElement,sw=document.querySelectorAll('.sw button'),auto=document.querySelector('.sw .auto'),names=['royal','mono','lagoon','ember','orchid'],timer=null,k=0;
+  function setT(t){root.setAttribute('data-theme',t);sw.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))})}
+  function stop(){if(timer){clearInterval(timer);timer=null}auto.setAttribute('aria-pressed','false')}
+  function tick(){k=(k+1)%names.length;setT(names[k]);auto.setAttribute('aria-pressed','true')}
+  var saved='royal';try{saved=localStorage.getItem('wc-theme')||'royal'}catch(e){}
+  if(names.indexOf(saved)<0)saved='royal';
+  setT(saved);k=names.indexOf(saved);
+  sw.forEach(function(b){b.addEventListener('click',function(){
+    var t=b.dataset.t;
+    if(t==='auto'){if(timer){stop();return}k=names.indexOf(root.getAttribute('data-theme'));timer=setInterval(tick,3500);tick()}
+    else{stop();setT(t);try{localStorage.setItem('wc-theme',t)}catch(e){}}
+  })});
+  var d=document.getElementById('dots');for(var n=0;n<100;n++){var e=document.createElement('i');if(n<2)e.className='on';d.appendChild(e)}
+  var box=document.getElementById('connect'),form=document.getElementById('form');
+  /* Entries go to your Google Sheet through Sheet Monkey (the form's action link above) */
+  var sent=false,timer2=null,err=document.getElementById('err'),btn=form.querySelector('button[type=submit]');
+  function reset(){btn.disabled=false;btn.textContent='Submit request'}
+  form.addEventListener('submit',function(){
+    sent=true;err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    timer2=setTimeout(function(){if(sent){sent=false;reset();err.textContent='Sorry, something went wrong. Please check your connection and try again.';err.hidden=false}},15000);
+  });
+  document.getElementById('sm_frame').addEventListener('load',function(){
+    if(!sent)return;
+    sent=false;clearTimeout(timer2);reset();box.classList.add('sent');
+  });
+  document.getElementById('again').addEventListener('click',function(){form.reset();box.classList.remove('sent')});
+})();
+</script>
+</body>
+</html>
